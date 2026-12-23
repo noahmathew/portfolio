@@ -60,13 +60,17 @@ const projects = [
         title: "Wireless Pulse Monitoring System",
         description: "Led the project and end-to-end integration of a wireless pulse monitoring system using two Raspberry Pi 5 boards connected over Bluetooth RFCOMM. Owned the receiver-side design and C++ implementation, organizing the software into Server, Processor, and GUI modules. Built the Bluetooth socket server and processing pipeline to parse timestamped ADC samples and calculate beats per minute, instantaneous pulse rate, heart rate standard deviation, and RMSSD. Chose std::deque to maintain calibration samples and pulse intervals with constant-time insertion and removal. Integrated the processing pipeline with a GTK GUI to display live metrics and the raw pulse waveform, and helped validate the complete sensor-to-display system with the team's MCP3008/SPI sender.",
         tags: ["C++", "Raspberry Pi 5", "Bluetooth RFCOMM", "Socket Programming", "Signal Processing", "GTK", "Embedded Systems"],
-        video: "videos/wireless-pulse-monitoring-system.mp4",
-        videoPoster: "images/wireless-pulse-monitoring-system.jpg",
+        youtubeCardVideo: true,
         links: {
             github: "https://github.com/noahmathew/Wireless-Pulse-Monitoring-System",
             pdfs: [
                 { name: "ECPS 205 Project Report", url: "ECPS 205 _ Final Project Report.pdf" }
-            ]
+            ],
+            youtube: {
+                videoId: "RnvQrsGd2VM",
+                startTime: 0,
+                name: "Watch Demo"
+            }
         }
     },
     {
