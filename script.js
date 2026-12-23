@@ -57,6 +57,19 @@ const projects = [
         }
     },
     {
+        title: "Wireless Pulse Monitoring System",
+        description: "Led the project and end-to-end integration of a wireless pulse monitoring system using two Raspberry Pi 5 boards connected over Bluetooth RFCOMM. Owned the receiver-side design and C++ implementation, organizing the software into Server, Processor, and GUI modules. Built the Bluetooth socket server and processing pipeline to parse timestamped ADC samples and calculate beats per minute, instantaneous pulse rate, heart rate standard deviation, and RMSSD. Chose std::deque to maintain calibration samples and pulse intervals with constant-time insertion and removal. Integrated the processing pipeline with a GTK GUI to display live metrics and the raw pulse waveform, and helped validate the complete sensor-to-display system with the team's MCP3008/SPI sender.",
+        tags: ["C++", "Raspberry Pi 5", "Bluetooth RFCOMM", "Socket Programming", "Signal Processing", "GTK", "Embedded Systems"],
+        video: "videos/wireless-pulse-monitoring-system.mp4",
+        videoPoster: "images/wireless-pulse-monitoring-system.jpg",
+        links: {
+            github: "https://github.com/noahmathew/Wireless-Pulse-Monitoring-System",
+            pdfs: [
+                { name: "ECPS 205 Project Report", url: "ECPS 205 _ Final Project Report.pdf" }
+            ]
+        }
+    },
+    {
         title: "Real-Time Subtitle Smart Glasses System",
         description: "Built a real-time subtitle pipeline capturing smartphone speech, translating text through a C++ server backend, and streaming translated subtitles to an ESP32-based wearable display system. Implemented UDP networking between the C++ server and ESP32 to deliver translated subtitle packets and render them on an SSD1306 OLED near-eye display integrated with an optical beam splitter.",
         tags: ["C++", "ESP32", "UDP", "Speech-to-Text", "OLED", "Embedded Systems", "IoT"],
@@ -362,7 +375,7 @@ function createProjectCard(project) {
 
     const videoHTML = hasVideo ? `
         <div class="project-card-video">
-            <video poster="${project.videoPoster ? encodeUrlPath(project.videoPoster) : ''}" muted loop playsinline>
+            <video poster="${project.videoPoster ? encodeUrlPath(project.videoPoster) : ''}" preload="none" muted loop playsinline>
                 <source src="${encodeUrlPath(project.video)}" type="video/mp4">
             </video>
             <div class="project-card-video-overlay">
@@ -418,6 +431,7 @@ function renderProjects() {
     const sortedProjects = [...projects].sort((a, b) => {
         const featuredOrder = [
             'Multi-Modal Edge Computing Platform (Senior Design)',
+            'Wireless Pulse Monitoring System',
             'Autonomous Sign Detection Drone'
         ];
         const aIndex = featuredOrder.indexOf(a.title);

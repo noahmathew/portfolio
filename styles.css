@@ -201,6 +201,7 @@ body {
     pointer-events: none;
 }
 
+.hero-grid-item-video video,
 .hero-grid-item-youtube iframe {
     width: 100%;
     height: 100%;
@@ -230,7 +231,8 @@ body {
     pointer-events: none;
 }
 
-.hero-grid-item:hover .hero-hover-overlay {
+.hero-grid-item:hover .hero-hover-overlay,
+.hero-grid-item:focus-visible .hero-hover-overlay {
     opacity: 1;
     pointer-events: auto;
 }
